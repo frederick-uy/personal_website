@@ -211,7 +211,7 @@ class Component extends DCLogic {
     const step = (d) => (e) => { if (e) e.stopPropagation(); this.setState({ lb: (lb + d + N) % N }); };
     const galOpen = !!this.state.galOpen;
     const galOpts = Object.keys(LABELS).map(k => ({ label: LABELS[k], sel: k === gc ? 'true' : 'false', pick: () => this.setState({ gal: k, galOpen: false, lb: -1 }), style: 'color: ' + (k === gc ? '#E3A876' : '#EDE8DF') + '; background: ' + (k === gc ? '#1C1B19' : 'transparent') }));
-    return { galItems, galTitle: LABELS[gc], galOpen, galOpenStr: galOpen ? 'true' : 'false', caretStyle: galOpen ? 'transform: rotate(180deg)' : '', toggleGal: () => this.setState({ galOpen: !galOpen }), galOpts, lbOpen, lbSrc: cur.src, lbAlt: cur.alt, lbCount: (lb + 1) + ' / ' + N, lbClose: (e) => { if (e) e.stopPropagation(); this.setState({ lb: -1 }); }, lbPrev: step(-1), lbNext: step(1), stop: (e) => e.stopPropagation() };
+    return { galItems, galTitle: LABELS[gc], galOpen, galOpenStr: galOpen ? 'true' : 'false', caretStyle: galOpen ? 'transform: rotate(180deg)' : '', toggleGal: () => this.setState({ galOpen: !galOpen }), galOpts, lbOpen, lbSrc: cur.src.replace(/\.webp(\?|$)/, '-large.webp$1'), lbAlt: cur.alt, lbCount: (lb + 1) + ' / ' + N, lbClose: (e) => { if (e) e.stopPropagation(); this.setState({ lb: -1 }); }, lbPrev: step(-1), lbNext: step(1), stop: (e) => e.stopPropagation() };
   }
 }
 </script>

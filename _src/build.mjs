@@ -15,7 +15,13 @@ const SITE = 'https://frederickuy.com';
 const ver = (f) => crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0, 10);
 const V = { css: ver(path.join(SRC, 'assets/site.css')), js: ver(path.join(SRC, 'assets/site.js')), rt: ver(path.join(SRC, 'runtime.js')) };
 const read = (p) => fs.readFileSync(p, 'utf8');
-const write = (rel, s) => { const p = path.join(ROOT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); };
+// Image addresses carry a short content hash, so replacing a photo makes every browser fetch the new one.
+const imgVer = new Map();
+const stampImages = (html) => html.replace(/(\/images\/[A-Za-z0-9_\/.-]+\.(?:webp|jpe?g|png))(?![?\w])/g, (m, u) => {
+  if (!imgVer.has(u)) { const f = path.join(ROOT, u); imgVer.set(u, fs.existsSync(f) ? crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0, 8) : null); }
+  const v = imgVer.get(u); return v ? `${u}?v=${v}` : u;
+});
+const write = (rel, s) => { const p = path.join(ROOT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, rel.endsWith('.html') ? stampImages(s) : s); };
 const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 /* ---------------- Journal posts ---------------- */
