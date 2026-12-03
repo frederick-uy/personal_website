@@ -257,6 +257,12 @@ ${p.html}
 
 /* ---------------- Build ---------------- */
 const posts = loadPosts();
+// Gallery photos (read from the Photography page) for the image sitemap and photo credits
+const GALLERY = (() => {
+  const m = read(path.join(SRC, 'pages', 'photography.dc.html')).match(/const GAL = (\{.*?\});\n/);
+  if (!m) return [];
+  return Object.values(JSON.parse(m[1])).flat().map((g) => ({ thumb: g.src, large: g.src.replace(/\.webp$/, '-large.webp'), alt: g.alt }));
+})();
 const TODAY = new Date().toISOString().slice(0, 10);
 // Remove pages for posts that were deleted or turned back into drafts
 const jdir = path.join(ROOT, 'journal');
@@ -264,11 +270,13 @@ if (fs.existsSync(jdir)) for (const d of fs.readdirSync(jdir)) {
   if (fs.statSync(path.join(jdir, d)).isDirectory() && !posts.some((p) => p.slug === d)) fs.rmSync(path.join(jdir, d), { recursive: true });
 }
 const urls = [];
-for (const pg of PAGES) {
+for (let pg of PAGES) {
   const dc = parseDC(read(path.join(SRC, 'pages', pg.file + '.dc.html')));
   dc.tpl = sizeImages(addMenu(dc.tpl));
   if (pg.file === 'home') dc.tpl = homeLatest(dc.tpl, posts);
   if (pg.file === 'journal') dc.script = journalData(dc.script, posts);
+  if (pg.file === 'photography' && GALLERY.length) pg = { ...pg, ld: [...pg.ld, { '@type': 'ImageGallery', name: 'FMU Photography portfolio', url: SITE + '/photography/', author: PERSON_REF,
+    image: GALLERY.map((g) => ({ '@type': 'ImageObject', contentUrl: SITE + g.large, thumbnailUrl: SITE + g.thumb, description: g.alt, creator: PERSON_REF, creditText: 'FMU Photography', copyrightNotice: '© Frederick Uy' })) }] };
   const interactive = /\{\{/.test(dc.tpl);
   write(path.join(pg.url, 'index.html'), pageHTML(dc, pg, interactive));
   urls.push(pg.url);
@@ -312,5 +320,5 @@ ${posts.map((p) => `<item>
 </channel>
 </rss>
 `);
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => typeof u === 'string' ? `  <url><loc>${SITE}${u}</loc></url>` : `  <url><loc>${SITE}${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.map((u) => typeof u === 'string' ? `  <url><loc>${SITE}${u}</loc>${u === '/photography/' ? GALLERY.map((g) => `<image:image><image:loc>${SITE}${g.large}</image:loc></image:image>`).join('') : ''}</url>` : `  <url><loc>${SITE}${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log(`Built ${PAGES.length} pages and ${posts.length} posts.`);

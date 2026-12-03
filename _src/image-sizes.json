@@ -155,22 +155,6 @@
 1000,
 668
 ],
-"/images/gallery/fmu-photography-portrait-02.webp": [
-699,
-1000
-],
-"/images/gallery/fmu-photography-portrait-03.webp": [
-722,
-1000
-],
-"/images/gallery/fmu-photography-portrait-04.webp": [
-691,
-1000
-],
-"/images/gallery/fmu-photography-portrait-05.webp": [
-848,
-1000
-],
 "/images/gallery/fmu-photography-portrait-06.webp": [
 668,
 1000
@@ -182,10 +166,6 @@
 "/images/gallery/fmu-photography-portrait-08.webp": [
 726,
 1000
-],
-"/images/gallery/fmu-photography-portrait-09.webp": [
-1000,
-842
 ],
 "/images/gallery/fmu-photography-portrait-10.webp": [
 1000,
@@ -247,10 +227,6 @@
 1000,
 667
 ],
-"/images/gallery/fmu-photography-landscape-01.webp": [
-1000,
-667
-],
 "/images/gallery/fmu-photography-landscape-02.webp": [
 1000,
 667
@@ -274,10 +250,6 @@
 "/images/gallery/fmu-photography-landscape-07.webp": [
 666,
 1000
-],
-"/images/gallery/fmu-photography-landscape-08.webp": [
-1000,
-667
 ],
 "/images/gallery/fmu-photography-landscape-09.webp": [
 1000,
@@ -318,10 +290,6 @@
 "/images/gallery/fmu-photography-nature-06.webp": [
 1000,
 667
-],
-"/images/gallery/fmu-photography-nature-07.webp": [
-760,
-1000
 ],
 "/images/gallery/fmu-photography-nature-08.webp": [
 666,
@@ -379,16 +347,8 @@
 1000,
 667
 ],
-"/images/gallery/fmu-photography-street-10.webp": [
-704,
-1000
-],
 "/images/gallery/fmu-photography-street-11.webp": [
 690,
 1000
-],
-"/images/gallery/fmu-photography-street-12.webp": [
-1000,
-667
 ]
 }
