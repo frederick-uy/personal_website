@@ -306,5 +306,5 @@ ${posts.map((p) => `<item>
 </channel>
 </rss>
 `);
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => typeof u === 'string' ? `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>` : `  <url><loc>${SITE}${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => typeof u === 'string' ? `  <url><loc>${SITE}${u}</loc></url>` : `  <url><loc>${SITE}${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 console.log(`Built ${PAGES.length} pages and ${posts.length} posts.`);
